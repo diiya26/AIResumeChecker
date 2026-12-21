@@ -13,7 +13,9 @@ if(missing.length){
 module.exports = {
     nodeEnv: process.env.NODE_ENV || "development",
     port: Number(process.env.PORT) || 5000,
+
     mongouri: process.env.MONGO_URI,
+    
     jwtsecret:process.env.JWT_SECRET,
     jwtExpireIn: process.env.JWT_EXPIRES_IN || "7d",
     cookieName: process.env.COOKIE_NAME || "arr_token",
