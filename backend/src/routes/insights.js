@@ -40,13 +40,44 @@ router.get(
         if(!analyses.length) {
             return res.json({
                 empty: true,
-                totalAnalyses.reduce((s,a) => s+a.atsScore)
-            })
-        }
+                totalAnalyses:0,
+                resumes:     resumes.map((r) => ({
+                id: r._id,
+                title:r.title,
+                latestVersionNumber: r.latestVersionNumber,
+         })),
+        });
+    }
+    const totalScore = analyses.reduce((s,a)=> s+a.atsScore, 0);
+    const averageScore = Math.round(totalScore / analyses.length);
 
-    })
+    const bestEntry = analyses.reduce((best,a)=>
+    a.atsScore > best.atsScore ? a:best );
 
-)
+    const bestResume = resumeMap.get(bestEntry.resumeId.toString());
+
+    const scoreTrend = analyses.map((a)=> ({
+        at: a.createdAt,
+        score:a.atsScore,
+        resumeId: a.resumeId,
+        resumeTitle: resumeMap.get(a.resumeId.toString())?.title || "Resume",
+    }));
+
+    const allIssues = analyses.flatMap((a) => a.issues || []);
+    const topIssues = topN(
+        allIssues,
+        (i) => i.title?.trim().toLowerCase(),6
+    ).map((row) => ({
+        title: row.sample?.title || row.key,
+        count: row.count,
+        severity: row.sample?.severity || "medium",
+    }));
+
+
+
+
+
+
 
 
 
