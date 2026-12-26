@@ -14,6 +14,13 @@ const {
 const healthRouter = require("./routes/health");
 const authRouter = require("./routes/auth");
 const resumesRouter = require("./routes/resumes");
+
+const dashboardRouter = require("./routes/resumes");
+const authRouter = require("./routes/resumes");
+const insightsRouter = require("./routes/resumes");
+const versionsRouter = require("./routes/resumes");
+const historyRouter = require("./routes/resumes");
+
 const app = express();
 
 app.set("trust proxy", 1);
@@ -49,6 +56,15 @@ if (!env.isProd) {
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/resumes", resumesRouter);
+
+app.use("/api/dashboard", dashboardRouter);
+app.use("/api/insights", insightsRouter);
+app.use("/api/versions",versionsRouter);
+app.use("/api/history", historyRouter);
+
+
+
+
 // Error handling
 app.use(notFound);
 app.use(errorHandler);
